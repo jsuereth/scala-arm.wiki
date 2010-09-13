@@ -7,3 +7,5 @@ Links:
 * [[Delimited Continuations and ARM]]
 * [[SocketExample]]
 * [[Scala Incubator Mailing List]]
+* <a href="http://www.scala-tools.org/mvnsites/scala-arm/api/">Scaladoc API</a>
+* <a href="http://www.scala-tools.org/mvnsites-snapshots/scala-arm/api/">Scaladoc API (snapshot)</a>
