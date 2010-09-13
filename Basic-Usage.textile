@@ -65,9 +65,20 @@ import java.io._
 val lines = for { input <- managed(new FileInputStream("test.txt"))
                    val bufferedReader = new BufferedReader(new InputStreamReader(input))
                    line <- makeBufferedReaderLineIterator(bufferedReader)
-                 } yield line.trim()
-lines foreach println</pre></code>
+                } yield line.trim()
+lines foreach println</code></pre>
 
 Much of the noise in the example is dealing with the java.io API.   The important piece is how we have a managed resource, convert it into a traversable and make some minor modification in the yield.   This produces a traversable that will eventually read the file.   This allows us to pre-construct I/O related portions of our program to re-use over and over.   For example,  One could construct a <tt>ManagedResource</tt> that will read and parse configuration information.   Then you can use a listener that detects when the file's modification date changes, and re-extract the configuration information from the <tt>ManagedResource</tt>.
 
 h2. Delimited continuation style
+
+The scala-arm library also supports using delimited continuations.   This is done via the <tt>reflect</tt> method on <tt>ManagedResource</tt>.  This can be used to "flatten" the nested blocks required to use resources.   The best example is the <tt>and</tt> method defined on <tt>scala.resource</tt>.   This method can be used to combine two resources into a single <tt>ManagedResource</tt> class containing a tuple of the two resources.   It will jointly open and close both resources.   The code is below:
+<pre><code>import resource._
+def and[A,B](r1 : ManagedResource[A], r2 : ManagedResource[B]) = 
+    new ManagedResource[(A,B)] with ManagedResourceOperations[(A,B)] {
+      override def acquireFor[C](f : ((A,B)) => C) = withResources {
+        val resource1 = r1.reflect[C]
+        val resource2 = r2.reflect[C]
+        f((resource1, resource2))
+      }
+  }</pre></code>
