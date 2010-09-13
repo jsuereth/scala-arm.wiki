@@ -5,6 +5,5 @@ Links:
 * [[Resource Type Class]]
 * [[Mechanics of map and flatMap]]
 * [[Delimited Continuations and ARM]]
-* [[Design Ideas]]
 * [[SocketExample]]
 * [[Scala Incubator Mailing List]]
