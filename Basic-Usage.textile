@@ -13,7 +13,7 @@ for(input <- managed(new FileInputStream("test.txt")) {
 }
 </code></pre>
 
-The <tt>managed</tt> method essentially takes an argument of "anything that has a close or dispose method" and constructs a new <tt>ManagedResource</tt> object.   This object has a <tt>foreach</tt> method which can be used inside of the for expression.  The scala-arm library provides a very flexible mechanism for customising the treatment of resource types, using a type class trait.   Please read the section on the Resource type class trait for more information.
+The <tt>managed</tt> method essentially takes an argument of "anything that has a close or dispose method" and constructs a new <tt>ManagedResource</tt> object.   This object has a <tt>foreach</tt> method which can be used inside of the for expression.  The scala-arm library provides a very flexible mechanism for customising the treatment of resource types, using a type class trait.   Please read the section on the [[Resource Type Class]] for more information.
 
 This style of usage will ensure that the file input stream is closed at the end of the for expression.   In the event of an exception, the originating exception (from inside the for block) will be thrown and any exceptions thrown while closing the resource will be suppressed.   The benefits of using for expressions is that multiple resources can be managed together.  For example, one can do the following:
 
