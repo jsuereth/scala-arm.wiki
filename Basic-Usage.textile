@@ -28,13 +28,16 @@ for(input <- managed(new java.io.FileInputStream("test.txt");
 
 There is a convenience notation for those who don't like using for comprehensions:
 <pre><code>import resource._
-managed(DriverManager.getConnection(url, username, password)) { connection =>
+managed(DriverManager.getConnection(url, username, password)) acquireAndGet {
+  connection =>
    // Something that uses connection
 }
 </code></pre>
 
 h2. Monadic style
 
-The scala-arm library defined a monadic like container <tt>ManagedResource</tt>
+The scala-arm library defined a monadic like container <tt>ManagedResource</tt>.   This container defines <tt>map</tt> and <tt>flatMap</tt> interfaces.   It can be constructed using the <tt>managed</tt> method defined on <tt>scala.resource</tt>.   The <tt>map</tt> and <tt>flatMap</tt> methods are defined specially, but in generally they will do what you expect them to.
+
+
 
 h2. Delimited continuation style
