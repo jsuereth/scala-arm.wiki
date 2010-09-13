@@ -5,13 +5,15 @@ The Scala ARM library provides three "modes" of operations:
 
 h2. Imperative Style
 
-The Scala ARM library allows users to ensure opening closing of resources within blocks of code using the managed method.   This is easiest to accomplish with a for expression and the managed method defined on scala.resource:
+The Scala ARM library allows users to ensure opening closing of resources within blocks of code using the <tt>managed</tt> method.   This is easiest to accomplish with a for expression and the managed method defined on <tt>scala.resource</tt>:
 
 <pre><code>import resource._
 for(input <- managed(new FileInputStream("test.txt")) {
   // Code that uses the input as a FileInputStream
 }
 </code></pre>
+
+The <tt>managed</tt> method essentially takes an argument of "anything that has a close or dispose method" and constructs a new <tt>ManagedResource</tt> object.   This object has a <tt>foreach</tt> method which can be used inside of the for expression.  The scala-arm library provides a very flexible mechanism for customising the treatment of resource types, using a type class trait.   Please read the section on the Resource type class trait for more information.
 
 This style of usage will ensure that the file input stream is closed at the end of the for expression.   In the event of an exception, the originating exception (from inside the for block) will be thrown and any exceptions thrown while closing the resource will be suppressed.   The benefits of using for expressions is that multiple resources can be managed together.  For example, one can do the following:
 
@@ -45,18 +47,15 @@ val first_ten_bytes = managed(new FileInputStream("test.txt")) map {
      val buffer = new Array[Byte](10)
      input.read(buffer)
      buffer
-}
-</code></pre>
+}</code></pre>
 
 The <tt>ManagedResource</tt> class also defines mechanisms for extracting data outside of the monadic container after the container has been mapped or flatMapped.  This is done through the opt or either methods.   Both methods attempt to acquire the resource and run all transformations on the resource.  They then close the resource and return a result.   In the case of an error, the opt method will return an empty option.  The either method will return an Either where the right side is defined and contains the exceptions seen during the execution of the transformations or closing the resource.
-<pre><code>
-scala> first_ten_bytes.opt.get
+<pre><code>scala> first_ten_bytes.opt.get
 res1: Array[Byte] = Array(72, 65, 73, 32, 10, 85, 10, 87, 85, 82)
 
-scala> first_ten_bytes.either.right.get     
-res4: Array[Byte] = Array(72, 65, 73, 32, 10, 85, 10, 87, 85, 82)
-</code></pre>
+scala> first_ten_bytes.either.right.get
+res2: Array[Byte] = Array(72, 65, 73, 32, 10, 85, 10, 87, 85, 82)</code></pre>
 
-
+The <tt>flatMap</tt> method can be used to ensure that applying a transformation of an embedded resource to another <tt>ManagedResource</tt> will create a <tt>ManagedResource[_]</tt> instead of a <tt>ManagedResource[ManagedResource[_]]</tt>.
 
 h2. Delimited continuation style
