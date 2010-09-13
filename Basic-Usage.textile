@@ -32,3 +32,8 @@ managed(DriverManager.getConnection(url, username, password)) { connection =>
    // Something that uses connection
 }
 </code></pre>
+
+h2. Monadic style
+The scala-arm library defined a monadic like container <pre>ManagedResource</pre>
+
+h2. Delimited continuation style
