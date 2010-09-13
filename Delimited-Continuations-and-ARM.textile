@@ -4,7 +4,6 @@ The below code implements an echo server that listens on a port and echos back e
 <pre><code>import java.io._
 import util.continuations._
 import resource._
-
 def each_line_from(r : BufferedReader) : String @suspendable =
   shift { k =>
     var line = r.readLine
@@ -13,7 +12,6 @@ def each_line_from(r : BufferedReader) : String @suspendable =
       line = r.readLine
     }
   }
-
 val server = new ServerSocket(8007)
 while(true) {
   reset {
