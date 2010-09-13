@@ -49,7 +49,7 @@ val first_ten_bytes = managed(new FileInputStream("test.txt")) map {
      buffer
 }</code></pre>
 
-The <tt>ManagedResource</tt> class also defines mechanisms for extracting data outside of the monadic container after the container has been mapped or flatMapped.  This is done through the opt or either methods.   Both methods attempt to acquire the resource and run all transformations on the resource.  They then close the resource and return a result.   In the case of an error, the opt method will return an empty option.  The either method will return an Either where the right side is defined and contains the exceptions seen during the execution of the transformations or closing the resource.
+The <tt>ManagedResource</tt> class also defines mechanisms for extracting data outside of the monadic container after the container has been mapped or flatMapped.  This is done through the opt or either methods.   Both methods attempt to acquire the resource and run all transformations on the resource.  They then close the resource and return a result.   In the case of an error, the opt method will return an empty option.  The either method will return an Either where the right side is defined and left contains the exceptions seen during the execution of the transformations or closing the resource.
 <pre><code>scala> first_ten_bytes.opt.get
 res1: Array[Byte] = Array(72, 65, 73, 32, 10, 85, 10, 87, 85, 82)
 
