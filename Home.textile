@@ -9,3 +9,9 @@ Links:
 * <a href="http://www.scala-tools.org/mvnsites/scala-arm/api/">Scaladoc API</a>
 * <a href="http://www.scala-tools.org/mvnsites/scala-arm/src/">Browsable Source</a>
 * <a href="http://www.scala-tools.org/mvnsites-snapshots/scala-arm/api/">Scaladoc API (snapshot)</a>
+
+You can find the library on the scala-tools.org maven repository.
+
+groupId: com.github.jsuereth.scala-arm
+artifactId:  scala-arm_2.8.0
+version: 0.2
