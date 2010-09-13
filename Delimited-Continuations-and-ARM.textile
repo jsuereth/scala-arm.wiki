@@ -5,28 +5,25 @@ The below code implements an echo server that listens on a port and echos back e
 import util.continuations._
 import resource._
 
-class EchoServer extends Thread {
-  def each_line_from(r : BufferedReader) : String @suspendable =
-    shift { k =>
-      var line = r.readLine
-      while(line != null) {
-        k(line)
-        line = r.readLine
-      }
-    }
-
-  override val def run() : Unit = {
-    val server = new ServerSocket(8007)
-    while(true) {
-      reset {
-        val connection = managed(server.accept) !
-        val output = managed(connection.getOutputStream) !
-        val input = managed(connection.getInputStream) !
-        val writer = new PrintWriter(new BufferedWriter(new OutputStreamWriter(output)))
-        val reader = new BufferedReader(new InputStreamReader(input))
-        writer.println(each_line_from(reader))
-        writer.flush()
-      }
+def each_line_from(r : BufferedReader) : String @suspendable =
+  shift { k =>
+    var line = r.readLine
+    while(line != null) {
+      k(line)
+      line = r.readLine
     }
   }
-}</code></pre>
+
+val server = new ServerSocket(8007)
+while(true) {
+  reset {
+    val connection = managed(server.accept) !
+    val output = managed(connection.getOutputStream) !
+    val input = managed(connection.getInputStream) !
+    val writer = new PrintWriter(new BufferedWriter(new OutputStreamWriter(output)))
+    val reader = new BufferedReader(new InputStreamReader(input))
+    writer.println(each_line_from(reader))
+    writer.flush()
+  }
+}
+</code></pre>
