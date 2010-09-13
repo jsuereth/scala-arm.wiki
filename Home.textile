@@ -2,5 +2,6 @@ Welcome to the scala-arm project!  This project aims to provide Automatic-Resour
 
 Links:
 * [[Design Ideas]]
+* [[SocketExample]]
 * [[Existing Libraries]]
 * [[Scala Incubator Mailing List]]
