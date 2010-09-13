@@ -4,36 +4,25 @@ The Code:
 import java.net.{ServerSocket, Socket}
 import java.io._
 import resource._
-
 object EchoServer {
-
    def handleConnection(connection : Socket) {
        val input = ManagedResource(connection.getInputStream).map( is =&gt; new BufferedReader(new InputStreamReader(is))).toTraversable( br =&gt; new JavaBufferedReaderLineIterator(br))
        val output = ManagedResource(connection.getOutputStream).map( os =&gt; new PrintWriter(new BufferedWriter(new OutputStreamWriter(os))))
-
        for (outStream &lt;- output; line &lt;- input) {
            println("Server returning: " + line)
            outStream.println(line)
            outStream.flush()
        }
    }
-
    def main(args : Array[String]) : Unit = {
 	val server = new ServerSocket(8007);
-
         val connection = ManagedResource.make(server)(_.accept)(_.close)
-
         while(true) {
            for( c &lt;- connection) handleConnection(c)
         }
-
    }
-
 }
-
-
 object EchoClient {
-
    def main(args : Array[String]) : Unit = {
       for { connection &lt;- ManagedResource(new Socket("localhost", 8007))
               out &lt;- ManagedResource.make(connection)(_.getOutputStream)(_.close).map(os =&gt; new PrintWriter(new BufferedWriter(new OutputStreamWriter(os))))
@@ -49,16 +38,9 @@ object EchoClient {
 </pre>
 
 The Result:
-<pre>
-<code>
-scala&gt; val thread = new Thread { override def run() = EchoServer.main(Array("")) }
+<pre><code>scala&gt; val thread = new Thread { override def run() = EchoServer.main(Array("")) }
 thread: java.lang.Thread = Thread[Thread-12,5,trap.exit]
-
 scala&gt; thread.start
-
 scala&gt; EchoClient.main(Array(""))                                                 
 Server returning: Test Echo Server!
-Client Received: Test Echo Server!
-
-</code>
-</pre>
+Client Received: Test Echo Server!</code></pre>
