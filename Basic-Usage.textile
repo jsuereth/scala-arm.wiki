@@ -1,0 +1,16 @@
+The Scala ARM library provides three "modes" of operations:
+  * Imperative style resource management functions.
+  * A monadic style resource management class.
+  * A delimited continuation style API.
+
+h2. Imperative Style
+
+The Scala ARM library allows users to ensure opening closing of resources within blocks of code using the managed method.   This is easiest to accomplish with a for expression and the managed method defined on scala.resource:
+
+<pre><code>import resource._
+for(input <- managed(new FileInputStream("test.txt")) {
+  // Code that uses the input as a FileInputStream
+}
+</code></pre>
+
+This style of usage will 
