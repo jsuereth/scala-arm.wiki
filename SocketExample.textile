@@ -6,6 +6,7 @@ object EchoServer {
    def handleConnection(connection : Socket) {
        val input = ManagedResource(connection.getInputStream).map( is => new BufferedReader(new InputStreamReader(is))).toTraversable( br => new JavaBufferedReaderLineIterator(br))
        val output = ManagedResource(connection.getOutputStream).map( os => new PrintWriter(new BufferedWriter(new OutputStreamWriter(os))))
+       //input + output will be opened/closed within this for expression
        for (outStream <- output; line <- input) {
            println("Server returning: " + line)
            outStream.println(line)
@@ -16,12 +17,15 @@ object EchoServer {
 	val server = new ServerSocket(8007);
         val connection = ManagedResource.make(server)(_.accept)(_.close)
         while(true) {
+           //A Socket will be accepted/closed within this for expression
            for( c <- connection) handleConnection(c)
         }
    }
 }
 object EchoClient {
    def main(args : Array[String]) : Unit = {
+      //A socket will be created/closed within this for expression
+      //Output/InputStreams will be retreived/closed within this for-expression
       for { connection <- ManagedResource(new Socket("localhost", 8007))
               out <- ManagedResource.make(connection)(_.getOutputStream)(_.close).map(os => new PrintWriter(new BufferedWriter(new OutputStreamWriter(os))))
               in <- ManagedResource.make(connection)(_.getInputStream)(_.close).map(is => new BufferedReader(new InputStreamReader(is)))
