@@ -12,16 +12,20 @@ def each_line_from(r : BufferedReader) : String @suspendable =
       line = r.readLine
     }
   }
-val server = new ServerSocket(8007)
-while(true) {
-  reset {
-    val connection = managed(server.accept) !
-    val output = managed(connection.getOutputStream) !
-    val input = managed(connection.getInputStream) !
-    val writer = new PrintWriter(new BufferedWriter(new OutputStreamWriter(output)))
-    val reader = new BufferedReader(new InputStreamReader(input))
-    writer.println(each_line_from(reader))
-    writer.flush()
+reset {
+  val server = managed(new ServerSocket(8007)) !
+  while(true) {
+    // This reset is not needed, however the  below denotes a "flow" of execution that can be deferred.
+    // One can envision an asynchronous execuction model that would support the exact same semantics as below.
+    reset {
+      val connection = managed(server.accept) !
+      val output = managed(connection.getOutputStream) !
+      val input = managed(connection.getInputStream) !
+      val writer = new PrintWriter(new BufferedWriter(new OutputStreamWriter(output)))
+      val reader = new BufferedReader(new InputStreamReader(input))
+      writer.println(each_line_from(reader))
+      writer.flush()
+    }
   }
 }
 </code></pre>
