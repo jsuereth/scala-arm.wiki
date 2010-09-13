@@ -34,9 +34,9 @@ object EchoClient {
 }</code></pre>
 
 The Result:
-<pre><code>scala&gt; val thread = new Thread { override def run() = EchoServer.main(Array("")) }
+<pre><code>scala &gt; val thread = new Thread { override def run() = EchoServer.main(Array("")) }
 thread: java.lang.Thread = Thread[Thread-12,5,trap.exit]
-scala&gt; thread.start
-scala&gt; EchoClient.main(Array(""))                                                 
+scala &gt; thread.start
+scala &gt; EchoClient.main(Array(""))                                                 
 Server returning: Test Echo Server!
 Client Received: Test Echo Server!</code></pre>
