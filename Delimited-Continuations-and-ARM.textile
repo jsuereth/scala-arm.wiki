@@ -5,8 +5,8 @@ The below code implements an echo server that listens on a port and echos back e
 import util.continuations._
 import resource._
 
-class EchoServer extends Thread {  
-  def each_line_from(r : BufferedReader) : String @suspendable = 
+class EchoServer extends Thread {
+  def each_line_from(r : BufferedReader) : String @suspendable =
     shift { k =>
       var line = r.readLine
       while(line != null) {
