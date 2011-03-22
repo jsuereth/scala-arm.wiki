@@ -14,12 +14,12 @@ Type classes in scala are encoded using implicit parameters.   Due to the mechan
 
 <pre><code>
   type ReflectiveCloseable = { def close() }
-  implicit def reflectiveCloseableResource[A &lt;: ReflectiveCloseable] = new Resource[A] {
+  implicit def reflectiveCloseableResource[A <: ReflectiveCloseable] = new Resource[A] {
     override def close(r : A) = r.close()
     override def toString = "Resource[{ def close() : Unit }]"
   }
   type ReflectiveDisposable = { def dispose() }
-  implicit def reflectiveDisposableResource[A &lt;: ReflectiveDisposable] = new Resource[A] {
+  implicit def reflectiveDisposableResource[A <: ReflectiveDisposable] = new Resource[A] {
     override def close(r : A) = r.dispose()
     override def toString = "Resource[{ def dispose() : Unit }]"
   }</code></pre>
