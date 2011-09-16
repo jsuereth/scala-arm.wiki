@@ -3,21 +3,18 @@ The Code:
 import java.io._
 import resource._
 
-object EchoServer {
-  def main(args : Array[String]) : Unit = {
-    val server = new ServerSocket(8007);
-    while(true) {
-      for { connection <- ManagedResource(server.accept)
-        outStream <- ManagedResource(connection.getOutputStream))
-        val printStream = new PrintWriter(new BufferedWriter(new OutputStreamWriter(outStream)))
-        inStream <- managed(new InputStreamReader(connection.getInputStream))
-        val bufferedInStream = new BufferedReader(inStream)
-        line <- bufferedInStream.toTraversable( br => new JavaBufferedReaderLineIterator(br))
-      } {
-        println("Server returning: " + line)
-        outStream.println(line)
-        outStream.flush()
-      }
+class EchoServer extends Thread {
+  override def run() : Unit = {
+    import resource._
+    for {
+      server <- managed(new ServerSocket(8007))
+      connection <- managed(server.accept)
+      outStream <- managed(new PrintWriter(new BufferedWriter(new OutputStreamWriter(connection.getOutputStream))))
+      input <- managed(new BufferedReader(new InputStreamReader(connection.getInputStream)))
+      line <- new JavaBufferedReaderLineIterator(input)
+    } {
+      outStream.println(line)
+      outStream.flush()
     }
   }
 }
@@ -38,7 +35,7 @@ object EchoClient {
 }</code></pre>
 
 The Result:
-<pre><code>scala> val thread = new Thread { override def run() = EchoServer.main(Array("")) }
+<pre><code>scala> val thread = new EchoServer
 thread: java.lang.Thread = Thread[Thread-12,5,trap.exit]
 scala> thread.start
 scala> EchoClient.main(Array(""))                                                 
