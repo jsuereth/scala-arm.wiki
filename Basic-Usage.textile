@@ -62,13 +62,12 @@ The handy mechanism of <tt>ManagedResource</tt> is when flatMap is called with a
 
 <pre><code>import scala.resource._
 import java.io._
-val lines = for { input <- managed(new FileInputStream("test.txt"))
-                   val bufferedReader = new BufferedReader(new InputStreamReader(input))
-                   line <- makeBufferedReaderLineIterator(bufferedReader)
-                } yield line.trim()
-lines foreach println</code></pre>
+val stream = managed(new FileInputStream("text.txt"))
+val reader = stream map (new BufferedReader(new InputStreamReader(_)))
+val lines = stream map makeBufferedReaderLineIterator toTraversable
+lines.view map (_.trim) foreach println</code></pre>
 
-Much of the noise in the example is dealing with the java.io API.   The important piece is how we have a managed resource, convert it into a traversable and make some minor modification in the yield.   This produces a traversable that will eventually read the file.   This allows us to pre-construct I/O related portions of our program to re-use over and over.   For example,  One could construct a <tt>ManagedResource</tt> that will read and parse configuration information.   Then you can use a listener that detects when the file's modification date changes, and re-extract the configuration information from the <tt>ManagedResource</tt>.
+Much of the noise in the example is dealing with the java.io API.   The important piece is how we have a managed resource, convert it into a traversable and make some minor modification before aquiring.   This produces a traversable that will eventually read the file.   This allows us to pre-construct I/O related portions of our program to re-use over and over.   For example,  One could construct a <tt>ManagedResource</tt> that will read and parse configuration information.   Then you can use a listener that detects when the file's modification date changes, and re-extract the configuration information from the <tt>ManagedResource</tt>.
 
 h2. Delimited continuation style
 
