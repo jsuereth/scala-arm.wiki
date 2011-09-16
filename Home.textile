@@ -6,7 +6,7 @@ Links:
 * [[Mechanics of map and flatMap]]
 * [[Delimited Continuations and ARM]]
 * [[SocketExample]]
-* Scaladoc API
+* <a href="http://jsuereth.github.com/scala-arm/latest/api/">Scaladoc API</a>
 * Browsable Source
 
 You can find the library on the scala-tools.org maven repository.
