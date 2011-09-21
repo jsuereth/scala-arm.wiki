@@ -10,7 +10,7 @@ The result type of the `!` operator on continuations is @suspendable which is sh
 
 `ControlContext` is nestable.   When constructing a `ControlContext` inside of another one, the ending computations must line up.   Let's look at an example with nested managed resources.
 
-![Figure 2](https://docs.google.com/drawings/pub?id=1t9s4ZeGcuIJraGgiCmdj8T61SCQBwoo_dY2eODfaLRQ&amp;w=960&amp;h=720)
+![Figure 2](https://docs.google.com/drawings/pub?id=1t9s4ZeGcuIJraGgiCmdj8T61SCQBwoo_dY2eODfaLRQ&w=960&h=720)
 
 In this example, the `val output = managed(new FileOutputStream('test2.txt")) !` expression is nested inside the outer delimited continuation expression.   This causes the opening of `test2.txt` to happen after the opening of `test.txt` and the closing of `test2.txt` to happen before the closing of `test.txt`.
 
