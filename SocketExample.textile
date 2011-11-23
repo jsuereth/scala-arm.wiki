@@ -1,5 +1,6 @@
 The Code:
-<pre><code>import java.net.{ServerSocket, Socket}
+```scala
+import java.net.{ServerSocket, Socket}
 import java.io._
 import resource._
 
@@ -32,7 +33,8 @@ object EchoClient {
       println("Client Received: " + in.readLine)             
     }
   }
-}</code></pre>
+}
+```
 
 The Result:
 <pre><code>scala> val thread = new EchoServer
