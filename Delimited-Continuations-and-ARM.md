@@ -24,36 +24,23 @@ The below code implements an echo server that listens on a port and echos back e
     import java.io._
     import util.continuations._
     import resource._
-    def each_line_from(r : BufferedReader) : String @suspendable =
-      shift { k =>
-        var line = r.readLine
-        while(line != null) {
-          k(line)
-          line = r.readLine
-        }
-      }
+
     reset {
       val server = managed(new ServerSocket(8007)) !
+
       while(true) {
-        // This reset is not needed, however the  below denotes a "flow" of execution that can be deferred.
-        // One can envision an asynchronous execuction model that would support the exact same semantics as     below.
-        reset {
-          val connection = managed(server.accept) !
-          val output = managed(connection.getOutputStream) !
-          val input = managed(connection.getInputStream) !
-          val writer = new PrintWriter(new BufferedWriter(new OutputStreamWriter(output)))
-          val reader = new BufferedReader(new InputStreamReader(input))
-          writer.println(each_line_from(reader))
+        val connection = managed(server.accept) !
+        val output = managed(connection.getOutputStream) !
+        val input = managed(connection.getInputStream) !
+        val writer = new PrintWriter(new BufferedWriter(new OutputStreamWriter(output)))
+        val reader = new BufferedReader(new InputStreamReader(input))
+        for (val line <- Iterator.continually(reader.readLine).takeWhile(_ != null)) {
+          writer.println(line)
           writer.flush()
         }
       }
     }
 
-
-The final computation placed in the hole left over from all the nested `ControlContext`s is the simple:  
-
-    writer.println(_)
-    writer.flush()
 
 You can see how each call to `shift` (either the `!` operator or the `each_line_from` method) causes additional computation before and after the 'hole'.  You can also see in `each_line_from` how that 'hole' in the computation can be used more than once to complete the entire process.
 
