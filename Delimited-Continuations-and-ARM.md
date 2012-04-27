@@ -42,6 +42,6 @@ The below code implements an echo server that listens on a port and echos back e
     }
 
 
-You can see how each call to `shift` (either the `!` operator or the `each_line_from` method) causes additional computation before and after the 'hole'.  You can also see in `each_line_from` how that 'hole' in the computation can be used more than once to complete the entire process.
+You can see how each call to `shift` ( the `!` operator) causes additional computation before and after the 'hole'.
 
 Delimited continuations provide a lot of power.   This simple model of thinking about them helps understand the type signatures and how to use them effectively.
