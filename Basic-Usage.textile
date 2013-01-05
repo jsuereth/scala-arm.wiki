@@ -8,7 +8,7 @@ h2. Imperative Style
 The Scala ARM library allows users to ensure opening closing of resources within blocks of code using the <tt>managed</tt> method.   This is easiest to accomplish with a for expression and the managed method defined on <tt>scala.resource</tt>:
 
 <pre><code>import resource._
-for(input <- managed(new FileInputStream("test.txt")) {
+for(input <- managed(new FileInputStream("test.txt"))) {
   // Code that uses the input as a FileInputStream
 }
 </code></pre>
