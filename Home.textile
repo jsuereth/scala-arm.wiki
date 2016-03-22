@@ -11,6 +11,10 @@ Links:
 
 You can find the library on the scala-tools.org maven repository.
 
-groupId: com.github.jsuereth.scala-arm
-artifactId:  scala-arm_${scala-version}
-version: 1.0
+__groupId: com.jsuereth__
+__artifactId:  scala-arm_${scala-version}__
+__version: 1.4__
+
+For SBT:
+
+@libraryDependencies += "com.jsuereth" %% "scala-arm" % "1.4"@
