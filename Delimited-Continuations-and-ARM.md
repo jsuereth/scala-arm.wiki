@@ -1,10 +1,10 @@
-Scala-arm can make use of delimited continuations to simplify code.  A delimited continuation is a way of rewriting code to simplify continuation passing style.   The essence of delmited continuations is contained Scala's `ControlContext` class.
+Scala-arm can make use of delimited continuations to simplify code.  A delimited continuation is a way of rewriting code to simplify continuation passing style.   The essence of delimited continuations is contained in Scala's `ControlContext` class.
 
-Essentially, a ControlContext is a way of storing computation that has occured and computation that *will* occur later.  Let's look at an example:
+Essentially, a ControlContext is a way of storing a computation that has occurred and a computation that *will* occur later.  Let's look at an example:
 
 ![Drawing 1](https://docs.google.com/drawings/pub?id=1sEKDu_8Xku1W6ulF_kN5OAxrjMrUZIZg3yMVYh9quPY&w=960&h=720)
 
-In this example, the code `val input = managed(new FileInputStream('test.txt")) !` makes a call to `scala.util.continuations.shift`.  This places a portion of computation into a `ControlContext`.  The beginning of this computation opens the file `input.txt` and the end of the computation closes the file `input.txt`.   The middle portion is left empty to be filled in later via a continuations.
+In this example, the code `val input = managed(new FileInputStream('test.txt")) !` makes a call to `scala.util.continuations.shift`.  This places a portion of computation into a `ControlContext`.  The beginning of this computation opens the file `input.txt` and the end of the computation closes the file `input.txt`.   The middle portion is left empty to be filled in later via a continuation.
 
 The result type of the `!` operator on continuations is @suspendable which is shorthand for @cpsParam[Unit,Unit].   This captures the type of each portion of computation in the `ControlContext`.   The type `InputStream @cpsParam[Unit,Unit]` denotes that the computation so far generates an `InputStream`, requires a continuation that takes the `InputStream` and returns a Unit and will eventually return a `Unit` when completed.
 
